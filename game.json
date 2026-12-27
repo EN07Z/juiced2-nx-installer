@@ -12,18 +12,6 @@
     ".*\\.xwb$"
   ],
   "min_pack_size": 65536,
-  "audio": {
-    "match": ".*\\.xwb$",
-    "container": "xact",
-    "bitrates": [
-      { "match": ".*", "stereo": 96000, "mono": 48000 }
-    ],
-    "rates": { "48000": 48000, "44100": 48000, "24000": 24000 },
-    "near_hz": 200,
-    "ids": { "top": 74, "pack_bits": 8 },
-    "pack": "lz4",
-    "min_saving": 0.05
-  },
   "zxc": [],
   "lz4": [
     ".*\\.(bdl|zdf|dlt|bol|cld|shi|fxl|fxltex|btf|o)$"
@@ -48,8 +36,7 @@
     "game": "Your Xbox 360 disc of Juiced 2: Hot Import Nights as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code>, <code>Juiced2.fxl</code>, <code>cars/</code> and <code>tracks/</code>).",
     "update": "Title Update 1 (<code>TU_1A521UL_0000004000000.0000000000081</code> package, or the folder containing its extracted <code>default.xexp</code>).",
     "compress": "Compress game files with LZ4-HC (recommended, lossless: packs 272 <code>.bdl</code>, <code>.zdf</code>, <code>.dlt</code>, <code>.bol</code>, <code>.cld</code>, <code>.shi</code>, <code>.fxl</code>/<code>.fxltex</code>, <code>.btf</code> and <code>.o</code> files from <strong>3.30 GB to 1.45 GB</strong>, saving <strong>1.80 GB</strong> on the SD card). Unticked, all game files are copied uncompressed as they are (5.10 GB total).",
-    "audio": "Re-encode the 100 XACT audio banks (<code>.xwb</code>) to Opus (recommended: <strong>436 MB becomes 283 MB</strong>, saving <strong>153 MB</strong>; lossy optional). Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or unticked, the original XMA audio banks are kept.",
-    "create": "The shaders (<code>deko3d_glsl.bin</code>) are generated from your game's own files on all of this computer's cores, and the optional compression / Opus re-encode runs locally across your CPU cores. The zip downloads while it is written.",
+    "create": "The shaders (<code>deko3d_glsl.bin</code>) are generated from your game's own files on all of this computer's cores, and optional LZ4-HC compression runs locally across your CPU cores. The zip downloads while it is written.",
     "settings": "The game writes its settings file, <code>juiced2.toml</code>, at its first start (default: <code>frame_cap = \"30\"</code>, <code>input_xbox_layout = false</code>, native 720p handheld / 1080p docked).",
     "footer": "Juiced 2: Hot Import Nights is a trademark of Juice Games / THQ. Not affiliated with or endorsed by Microsoft or Nintendo."
   }

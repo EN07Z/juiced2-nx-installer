@@ -97,19 +97,6 @@
         <code>.zdf</code>, <code>.dlt</code>, <code>.bol</code>, <code>.cld</code>, <code>.shi</code>,
         <code>.fxl</code>/<code>.fxltex</code>, <code>.btf</code> and <code>.o</code> files from 3.30 GB to 1.45 GB,
         saving 1.80 GB on the SD card). Unticked, all game files are copied uncompressed as they are.</span></label>
-    <label class="option" id="audio-row" hidden><input id="audio" type="checkbox" checked>
-      <span id="audio-text">Re-encode the XACT audio banks (<code>.xwb</code>) to Opus (recommended: 436 MB becomes
-        283 MB, saving 153 MB). Needs a browser with an Opus encoder (Chrome, Edge or Firefox); without one, or
-        unticked, the original XMA audio banks are kept.</span></label>
-    <label class="option" id="movies-row" hidden><input id="movies" type="checkbox" checked>
-      <span id="movies-text">Re-encode the movies to H.265 (recommended: the Switch's video hardware plays them). Needs a
-        browser with an H.265 encoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original
-        movies are kept.</span></label>
-    <label class="option" id="compile-row"><input id="compile" type="checkbox">
-      <span id="compile-text">Precompile shader variants in the browser (optional: this build's bundled browser
-        <code>uam.wasm</code> targets <code>uam110-sw8-bnx4</code>, while <code>juiced2-nx 1.0.0</code> uses
-        <code>uam110-sw8-bnx7</code> and will ignore a mismatched cache and compile cleanly on first launch; leave
-        unticked unless <code>wasm/uam</code> is rebuilt for <code>bnx7</code>).</span></label>
     <button id="create" class="primary" disabled>Create the zip</button>
     <p class="note" data-text="create">The shaders (<code>deko3d_glsl.bin</code>) are made from your game's own files on
       all of this computer's cores. The zip downloads while it is written.</p>

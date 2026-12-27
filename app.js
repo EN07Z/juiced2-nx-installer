@@ -35,14 +35,14 @@ game.then((g) => {
   // the steps' numbers, over the ones this game shows
   let n = 0;
   for (const el of document.querySelectorAll('section:not([hidden]) h2 .n')) el.textContent = `${++n}. `;
-  $('compile-row').hidden = !g.shaders;
-  $('movies-row').hidden = !g.movies;
-  $('audio-row').hidden = !g.audio;
-  $('reencode-note').hidden = !g.movies && !g.audio;
-  if (g.texts?.movies) $('movies-text').innerHTML = g.texts.movies;  // the game's figures, when game.json has them
-  if (g.texts?.audio) $('audio-text').innerHTML = g.texts.audio;
-  if (g.texts?.compress) $('compress-text').innerHTML = g.texts.compress;
-  if (g.texts?.compile) $('compile-text').innerHTML = g.texts.compile;
+  if ($('compile-row')) $('compile-row').hidden = !g.shaders;
+  if ($('movies-row')) $('movies-row').hidden = !g.movies;
+  if ($('audio-row')) $('audio-row').hidden = !g.audio;
+  if ($('reencode-note')) $('reencode-note').hidden = !g.movies && !g.audio;
+  if (g.texts?.movies && $('movies-text')) $('movies-text').innerHTML = g.texts.movies;
+  if (g.texts?.audio && $('audio-text')) $('audio-text').innerHTML = g.texts.audio;
+  if (g.texts?.compress && $('compress-text')) $('compress-text').innerHTML = g.texts.compress;
+  if (g.texts?.compile && $('compile-text')) $('compile-text').innerHTML = g.texts.compile;
   if ($('compress-row')) $('compress-row').hidden = !g.lz4?.length && !g.zxc?.length && !g.lz4_small?.length;
   create.textContent = `Create ${g.package}.zip`;
   manifest.then((m) => { $('version').textContent = `version ${m.version}`; });
@@ -345,6 +345,6 @@ create.addEventListener('click', async () => {
     movies: !!$('movies')?.checked,
     audio: !!$('audio')?.checked,
   };
-  worker.postMessage({ entries, dlc, update: update || [], compile: compileBox.checked, options, port: channel.port1 },
+  worker.postMessage({ entries, dlc, update: update || [], compile: !!compileBox?.checked, options, port: channel.port1 },
                      [channel.port1]);
 });
